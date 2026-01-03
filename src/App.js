@@ -1,23 +1,63 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import './index.css';
 
 function App() {
+  const [currentPage, setCurrentPage] = useState('dashboard');
+
+  const renderPage = () => {
+    switch(currentPage) {
+      case 'dashboard':
+        return <div className="page">Dashboard - Coming Soon</div>;
+      case 'log-food':
+        return <div className="page">Log Food - Coming Soon</div>;
+      case 'progress':
+        return <div className="page">Progress - Coming Soon</div>;
+      case 'profile':
+        return <div className="page">Profile - Coming Soon</div>;
+      default:
+        return <div className="page">Dashboard - Coming Soon</div>;
+    }
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+    <div className="app">
+      {/* Header */}
+      <header className="header">
+        <h1>Calorie Tracker</h1>
       </header>
+
+      {/* Navigation */}
+      <nav className="nav">
+        <button 
+          className={currentPage === 'dashboard' ? 'nav-btn active' : 'nav-btn'}
+          onClick={() => setCurrentPage('dashboard')}
+        >
+          Dashboard
+        </button>
+        <button 
+          className={currentPage === 'log-food' ? 'nav-btn active' : 'nav-btn'}
+          onClick={() => setCurrentPage('log-food')}
+        >
+          Log Food
+        </button>
+        <button 
+          className={currentPage === 'progress' ? 'nav-btn active' : 'nav-btn'}
+          onClick={() => setCurrentPage('progress')}
+        >
+          Progress
+        </button>
+        <button 
+          className={currentPage === 'profile' ? 'nav-btn active' : 'nav-btn'}
+          onClick={() => setCurrentPage('profile')}
+        >
+          Profile
+        </button>
+      </nav>
+
+      {/* Main Content */}
+      <main className="main-content">
+        {renderPage()}
+      </main>
     </div>
   );
 }
