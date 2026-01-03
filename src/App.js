@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './index.css';
+import UserProfile from './components/UserProfile';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('dashboard');
@@ -13,7 +14,7 @@ function App() {
       case 'progress':
         return <div className="page">Progress - Coming Soon</div>;
       case 'profile':
-        return <div className="page">Profile - Coming Soon</div>;
+        return <UserProfile />;
       default:
         return <div className="page">Dashboard - Coming Soon</div>;
     }
