@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import './index.css';
 import UserProfile from './components/UserProfile';
+import FoodSearch from './components/FoodSearch';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('dashboard');
@@ -10,7 +11,15 @@ function App() {
       case 'dashboard':
         return <div className="page">Dashboard - Coming Soon</div>;
       case 'log-food':
-        return <div className="page">Log Food - Coming Soon</div>;
+        return (
+          <div>
+            <h2>Log Food</h2>
+            <FoodSearch onSelectFood={(food) => {
+              console.log('Selected food:', food);
+              alert(`Added: ${food.name} (${food.calories} cal)`);
+            }} />
+          </div>
+        );
       case 'progress':
         return <div className="page">Progress - Coming Soon</div>;
       case 'profile':
