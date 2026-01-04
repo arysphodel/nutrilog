@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import './index.css';
 import UserProfile from './components/UserProfile';
 import LogFoodPage from './components/LogFoodPage';
+import Dashboard from './components/Dashboard';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('dashboard');
@@ -9,7 +10,7 @@ function App() {
   const renderPage = () => {
     switch(currentPage) {
       case 'dashboard':
-        return <div className="page">Dashboard - Coming Soon</div>;
+        return <Dashboard />;
       case 'log-food':
         return <LogFoodPage />;
       case 'progress':
