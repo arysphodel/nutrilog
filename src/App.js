@@ -3,6 +3,7 @@ import './index.css';
 import UserProfile from './components/UserProfile';
 import LogFoodPage from './components/LogFoodPage';
 import Dashboard from './components/Dashboard';
+import ProgressPage from './components/ProgressPage';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('dashboard');
@@ -14,7 +15,7 @@ function App() {
       case 'log-food':
         return <LogFoodPage />;
       case 'progress':
-        return <div className="page">Progress - Coming Soon</div>;
+        return <ProgressPage />;
       case 'profile':
         return <UserProfile />;
       default:
